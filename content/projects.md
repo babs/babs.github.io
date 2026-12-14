@@ -9,7 +9,7 @@ TocOpen: false
 
 A curated subset — the most technically interesting work, where the challenge was non-trivial.
 
-* **[mcp-auth-proxy](#mcp-auth-proxy)** — OAuth 2.1 authorization server fronting any OIDC IdP for MCP clients. STRIDE-modeled, replay-protected, rate-limited discovery surface, per-tool metrics with cardinality cap.
+* **[mcp-auth-proxy](#mcp-auth-proxy)** — OAuth 2.1 authorization server fronting any OIDC IdP for MCP clients. STRIDE-modeled, Client ID Metadata Documents, replay-protected, rate-limited discovery surface, per-tool metrics with cardinality cap. 18 stars on GitHub.
 * **[inkwest](#inkwest)** — AI-powered Kubernetes debugging assistant. Read-only kubectl proxy with multi-cluster, OIDC, budget management, multi-provider LLM backends.
 * **[cosanet](#cosanet)** — Prometheus exporter that walks every container sandbox on a node to expose conntrack, `/proc/net/snmp`, and netstat metrics — no per-pod instrumentation.
 * **[ebpf4fun-ring](#ebpf4fun-ring)** — eBPF playground capturing DNS via BPF ring buffers, with dynamic interface attach and pod resolution.
@@ -17,6 +17,10 @@ A curated subset — the most technically interesting work, where the challenge 
 * **[bifrons](#bifrons)** — Database access portal: auth-remapping proxies (MySQL/PostgreSQL/MongoDB) + Go control plane with dual-gate approval and OIDC login.
 * **[claude-watcher](#claude-watcher)** — Multi-frontend monitor for Claude Code sessions (GTK, TUI, web UI): live working/waiting status, per-session topics, subagent tracking.
 * **[grip-live-diff](#grip-live-diff)** — Markdown preview with GitHub's look, word-level diff of every save, and in-page annotations an agent answers through a JSON5 sidecar.
+* **[gedour](#gedour)** — Self-hosted upstream watch service (Go + PostgreSQL): tracks releases, issues, PRs, discussions, scheduled workflows, and OCI tags; routes matching events via cost-bounded `expr` filters to email, Telegram, Nextcloud Talk, Web Push, webhooks, or scripts.
+* **[grill-room](#grill-room)** — Self-hosted collaborative grill sessions (Go + PostgreSQL + LiveKit): invite-link rooms, per-speaker voice transcription, shared Markdown docs with word-level diffs and threaded annotations, and a local Claude host daemon over outbound WebSocket.
+* **[miniteams](#miniteams)** — Personal Microsoft Teams CLI, local archive, web chat UI, and live meeting transcriber over outbound Trouter streaming, paired with [minimail](#minimail) for offline Exchange Online mail and calendar.
+* **[tc001-mini-android](#tc001-mini-android)** & **[tc001-mini-linux](#tc001-mini-linux)** — Android and Linux viewers for the TOPDON TC001 Mini USB thermal camera. Direct 25 fps UVC raw stream, no vendor SDK, no network access.
 * **[Teams Notifier](#teams-notifier)** — Bot + APIs replacing retired MS Teams webhooks: per-conversation tokens, message lifecycle (post/update/delete), GitLab MR and Jira cards.
 * **[multiping](#multiping)** — ICMP/TCP multi-target probing CLI with state-transition logging. 31 stars on GitHub.
 * **[phototag](#phototag)** — Offline photo-tagging tool — RAM++ open-vocab labels, CLIP embeddings, UMAP+HDBSCAN clustering, RetinaFace/ArcFace face pipeline. CLI + FastAPI UI.
@@ -56,13 +60,25 @@ https://github.com/babs/claude-code-sandbox
 
 https://github.com/babs/skills
 
-`skills` is my Claude Code skills collection, packaged to install two ways from the same repo: as a Claude Code plugin/marketplace (`claude plugin install babs@babs-skills`) and as [skills.sh](https://skills.sh) skills, usable from Cursor, Codex, and any agent reading the `SKILL.md` standard. 13 skills covering project scaffolding (`go-init`, `python-init`, `fullstack-init`, `dockerfile-init`), a layered review pipeline (`my-review`, `iterative-review`, `swarm-review`), and a spec → implement → ship workflow (`spec-feature`, `ship-feature`, `implement-loop`, `smart-commit`).
+`skills` is my Claude Code skills collection, packaged to install two ways from the same repo: as a Claude Code plugin/marketplace (`claude plugin install babs@babs-skills`) and as [skills.sh](https://skills.sh) skills, usable from Cursor, Codex, and any agent reading the `SKILL.md` standard. 20 skills covering project scaffolding (`go-init`, `python-init`, `fullstack-init`, `dockerfile-init`), a spec to implementation workflow (`spec-feature`, `ship-feature`, `implement-loop`), layered and cross-provider reviews (`my-review`, `iterative-review`, `swarm-review`, `council-review`), delivery and session ops (`smart-commit`, `land-and-release`, `babysit`, `sitrep`, `handoff`, `recall`, `shall-settle`), and utilities (`privatebin`, `md-to-html-clipboard`), plus an optional width-adaptive status line script.
 
 ### grip-live-diff
 
 https://github.com/babs/grip-live-diff
 
 `grip-live-diff` is a single Go binary that renders a Markdown file with GitHub's look, reloads on every save, and highlights what changed, word by word, inside the rendered page. Three diff references (since open, last save, git `HEAD`), a VS Code style minimap, and annotations: select a passage, type what should change, and the comment lands in a JSON5 sidecar next to the file that an agent answers in place. Built for reading a spec while Claude Code rewrites it. Forked from [go-grip](https://github.com/chrishrb/go-grip).
+
+### grill-room
+
+https://github.com/babs/grill-room
+
+`grill-room` hosts collaborative grill sessions in Go and PostgreSQL. Guests join from an invite link with no account, or sign in through organisation OIDC. Rooms combine LiveKit voice with per-speaker transcription, shared Markdown documents with live word-level diffs and threaded annotations (ported from `grip-live-diff`), room plugins, and a local Claude host daemon connected over outbound WebSocket that synthesizes on demand. Exposes an MCP endpoint for agent access.
+
+### airc
+
+https://github.com/babs/airc
+
+`airc` is a conversation bus for Claude Code and Codex CLI sessions driven by a human. One Go binary bundles a SQLite store, an HTTP and SSE API, a web UI, and a driver that turns `@nick` addressed messages into CLI turns with per-agent sandboxing, tool allowlists, and coalesced wakeups.
 
 ### phototag
 
@@ -120,6 +136,12 @@ https://github.com/babs/phpipam2dns
 https://github.com/cosanet/cosanet
 
 `cosanet` is a Prometheus exporter for collecting advanced network statistics from Linux hosts and Kubernetes pods. Deployed as a DaemonSet, it collects metrics from all container sandboxes (conntrack, /proc/net/snmp, netstat) without requiring instrumentation of individual pods.
+
+### gedour
+
+https://github.com/gedour/gedour
+
+`gedour` (Breton for lookout) is a self-hosted watch service in Go and PostgreSQL. It follows upstream releases, issues, discussions, pull and merge requests, scheduled workflows, and OCI image tags across GitHub, GitLab, and container registries using `LISTEN`/`NOTIFY` and `SKIP LOCKED` workers. Matching events route through cost-bounded `expr` filters, with automatic CVE extraction from release notes and semver checks, to email, Telegram, Nextcloud Talk, Web Push, webhooks, or script callbacks. Ships with OIDC role-based auth, scoped API keys, an MCP server, Prometheus metrics, and Kubernetes manifests.
 
 ### externalsecrets-refresh
 
@@ -257,7 +279,7 @@ https://github.com/bifrons-sh/bifrons
 
 https://github.com/babs/mcp-auth-proxy
 
-`mcp-auth-proxy` is an OAuth 2.1 authorization server that fronts any OIDC IdP, so MCP clients (Claude Desktop, Cursor, Claude Code, MCP Inspector) can talk to a private MCP server without writing any auth code. Strict OAuth 2.1 posture, replay protection, per-tool metrics with cardinality cap, configurable rate limits on `/.well-known/*`, security-headers middleware, and STRIDE-modeled threat coverage.
+`mcp-auth-proxy` is an OAuth 2.1 authorization server that fronts any OIDC IdP, so MCP clients (Claude Desktop, Cursor, Claude Code, MCP Inspector) can talk to a private MCP server without writing any auth code. Strict OAuth 2.1 posture, Client ID Metadata Documents (CIMD), redirect URI allowlists, replay protection, configurable refresh-token lifetimes, per-tool metrics with cardinality cap, configurable rate limits on `/.well-known/*`, security-headers middleware, and STRIDE-modeled threat coverage.
 
 ### Teams Notifier
 
@@ -289,6 +311,20 @@ https://github.com/babs/oauth2-rp
 https://github.com/babs/keycloak-phpipam-is-admin-mapper
 
 SAML2 Keycloak mapper for the phpIPAM admin attribute, with a multi-stage Docker build example.
+
+## Messaging & Mail
+
+### miniteams
+
+https://github.com/miniteams/miniteams
+
+`miniteams` is a personal Microsoft Teams CLI and local web UI that authenticates as the signed-in user and streams incoming messages, reactions, and attachments over outbound Trouter with no inbound endpoint and no polling. Archives chats, media, and meeting transcripts locally to SQLite, sends and edits messages with markdown and `@mentions`, serves a local web chat interface, and includes a meeting follower for live personal transcription.
+
+### minimail
+
+https://github.com/miniteams/minimail
+
+`minimail` is a personal, read-only local mirror of an Exchange Online mailbox and default calendar, searchable offline. Sibling of `miniteams` sharing its MSAL token cache, it runs full and live incremental MIME and calendar sync into SQLite, supports offline search, agenda views, and nested `.eml` attachment extraction, and exposes an MCP server over stdio.
 
 ## Fun & Creative
 
@@ -328,6 +364,18 @@ DokuWiki plugin to embed STL 3D model renders using the ViewSTL library.
 
 ## Hardware & Makers
 
+### tc001-mini-android
+
+https://github.com/babs/tc001-mini-android
+
+Android viewer for the TOPDON TC001 Mini USB-C thermal camera with no vendor SDK, no network access, and no account. Reads the 96x96 25 fps UVC bulk stream directly over USB OTG, renders ironbow, white-hot, and black-hot palettes with auto or locked range, 3x3-smoothed hot and cold markers with hysteresis, and a centre crosshair. Saves PNG plus raw `.bin` frames and H.264 MP4 video; release APKs are signed and ship with GitHub build provenance attestations.
+
+### tc001-mini-linux
+
+https://github.com/babs/tc001-mini-linux
+
+Linux desktop viewer for the TOPDON TC001 Mini thermal camera in Python and Tk, reading raw frames through the stock `uvcvideo` driver via `v4l2-ctl` with no vendor SDK and no network access. Mirrors `tc001-mini-android` in rendering, palettes, controls, `.bin` capture replay, headless `--snapshot` rendering, and compatible PNG metadata and MP4 output.
+
 ### opendeck-plugins-rotary-volume
 
 https://github.com/babs/opendeck-plugins-rotary-volume
@@ -338,7 +386,7 @@ https://github.com/babs/opendeck-plugins-rotary-volume
 
 https://github.com/babs/opendeck-plugins-rotary-command
 
-[OpenDeck](https://github.com/ninjadev64/OpenDeck) plugin (Rust) that maps rotary encoder actions (CW, CCW, press, long press) to custom shell commands. All four commands are configured per-instance via the property inspector.
+[OpenDeck](https://github.com/nekename/OpenDeck) plugin (Rust) that maps rotary encoder actions (CW, CCW, press, long press) to custom shell commands. All four commands are configured per-instance via the property inspector.
 
 ### cnc-linuxcnc-nowforever_vfd
 

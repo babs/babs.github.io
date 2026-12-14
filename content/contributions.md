@@ -7,9 +7,33 @@ TocOpen: false
 
 Open source contributions to projects I don't maintain — bug fixes, features, translations, and docs.
 
+## evergreen-it-dev/folio
+
+Security review and native signed multi-arch release builds.
+
+* [GHSA-q7mj-rv5j-pw2m: Authorization gaps (space deletion by editors, trash leak on slug reuse, review mode bypassed by tokens), fixed in v0.4.9](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-q7mj-rv5j-pw2m) — 2026
+* [Build release images on native runners and sign them (ported in v0.4.6)](https://github.com/evergreen-it-dev/folio/pull/25) — 2026
+
+## fluidd-core/fluidd
+
+* [Reload the video preview on file change](https://github.com/fluidd-core/fluidd/pull/2025) — 2026
+
+## rustfs/rustfs
+
+* [Fix S3 Select case-insensitive enums, LINES key order, and path names](https://github.com/rustfs/rustfs/pull/9021) — 2026
+* [Add existingSecret handling and support for extra manifests (Helm)](https://github.com/rustfs/rustfs/pull/992) — 2025
+
+## atuinsh/atuin
+
+* [Add accept-cd and return-cd keymap actions](https://github.com/atuinsh/atuin/pull/4319) — 2026
+
 ## IsmaelMartinez/teams-for-linux
 
-* [Take a document title change as in-page route consumption (deeplinks)](https://github.com/IsmaelMartinez/teams-for-linux/pull/2985) — 2026 (open)
+Deeplink routing fixes for calls, in-page navigation, and compose focus.
+
+* [Put the caret in the compose box after an in-page route (deeplinks)](https://github.com/IsmaelMartinez/teams-for-linux/pull/2991) — 2026
+* [Keep a running call through the fallback, on any Teams host (deeplinks)](https://github.com/IsmaelMartinez/teams-for-linux/pull/2988) — 2026
+* [Take a document title change as in-page route consumption (deeplinks)](https://github.com/IsmaelMartinez/teams-for-linux/pull/2985) — 2026
 
 ## OpenActionAPI/plugins
 
@@ -23,10 +47,6 @@ Open source contributions to projects I don't maintain — bug fixes, features, 
 ## datvm/TimberbornMods
 
 * [Add FillValveSettings for building duplication (ModdableTimberborn)](https://github.com/datvm/TimberbornMods/pull/33) — 2026
-
-## mobydeck/atch
-
-* [Harden session directory, stale-socket unlink, and clear path handling](https://github.com/mobydeck/atch/pull/38) — 2026 (open)
 
 ## realiti4/claude-swap
 
@@ -48,21 +68,9 @@ CI rework and tracing hardening on the community-maintained Kaniko fork.
 * [Rework CI for clarity](https://github.com/osscontainertools/kaniko/pull/419) — 2025
 * [Use GHCR as primary registry, separate dev builds from release](https://github.com/osscontainertools/kaniko/pull/368) — 2025
 
-## rustfs/rustfs
-
-* [Add existingSecret handling and support for extra manifests (Helm)](https://github.com/rustfs/rustfs/pull/992) — 2025
-
-## nabsul/k8s-ecr-login-renew
-
-* [Add post-install/upgrade Job + refactor CronJob templates](https://github.com/nabsul/k8s-ecr-login-renew/pull/81) — 2025 (open)
-
 ## chainguard-forks/kaniko
 
 * [Fix ENV syntax in Dockerfile](https://github.com/chainguard-forks/kaniko/pull/33) — 2025
-
-## hacf-fr/freebox-api
-
-* [Add get_backup_lte_status](https://github.com/hacf-fr/freebox-api/pull/808) — 2025 (open)
 
 ## external-secrets/external-secrets
 
