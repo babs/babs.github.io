@@ -60,13 +60,13 @@ https://github.com/babs/claude-code-sandbox
 
 https://github.com/babs/skills
 
-`skills` is my Claude Code skills collection, packaged to install two ways from the same repo: as a Claude Code plugin/marketplace (`claude plugin install babs@babs-skills`) and as [skills.sh](https://skills.sh) skills, usable from Cursor, Codex, and any agent reading the `SKILL.md` standard. 20 skills covering project scaffolding (`go-init`, `python-init`, `fullstack-init`, `dockerfile-init`), a spec to implementation workflow (`spec-feature`, `ship-feature`, `implement-loop`), layered and cross-provider reviews (`my-review`, `iterative-review`, `swarm-review`, `council-review`), delivery and session ops (`smart-commit`, `land-and-release`, `babysit`, `sitrep`, `handoff`, `recall`, `shall-settle`), and utilities (`privatebin`, `md-to-html-clipboard`), plus an optional width-adaptive status line script.
+`skills` is my Claude Code skills collection, packaged to install two ways from the same repo: as a Claude Code plugin/marketplace (`claude plugin install babs@babs-skills`) and as [skills.sh](https://skills.sh) skills, usable from Cursor, Codex, and any agent reading the `SKILL.md` standard. 21 skills covering project scaffolding (`go-init`, `python-init`, `fullstack-init`, `dockerfile-init`), a spec to implementation workflow (`spec-feature`, `ship-feature`, `implement-loop`), layered and cross-provider reviews (`my-review`, `iterative-review`, `swarm-review`, `council-review`), delivery and session ops (`smart-commit`, `land-and-release`, `babysit`, `sitrep`, `catch-up`, `handoff`, `recall`, `shall-settle`), and utilities (`privatebin`, `md-to-html-clipboard`), plus an optional width-adaptive status line script.
 
 ### grip-live-diff
 
 https://github.com/babs/grip-live-diff
 
-`grip-live-diff` is a single Go binary that renders a Markdown file with GitHub's look, reloads on every save, and highlights what changed, word by word, inside the rendered page. Three diff references (since open, last save, git `HEAD`), a VS Code style minimap, and annotations: select a passage, type what should change, and the comment lands in a JSON5 sidecar next to the file that an agent answers in place. Built for reading a spec while Claude Code rewrites it. Forked from [go-grip](https://github.com/chrishrb/go-grip).
+`grip-live-diff` is a single Go binary that renders a Markdown file with GitHub's look, reloads on every save, and highlights what changed, word by word, inside the rendered page. Three diff references (since open, last save, git `HEAD`), a VS Code style minimap, and annotations: select a passage, type what should change, and the comment lands in a JSON5 sidecar next to the file that an agent answers in place. Blocks restricted files by default and filters them from directory listings. Built for reading a spec while Claude Code rewrites it. Forked from [go-grip](https://github.com/chrishrb/go-grip).
 
 ### grill-room
 
@@ -135,13 +135,13 @@ https://github.com/babs/phpipam2dns
 
 https://github.com/cosanet/cosanet
 
-`cosanet` is a Prometheus exporter for collecting advanced network statistics from Linux hosts and Kubernetes pods. Deployed as a DaemonSet, it collects metrics from all container sandboxes (conntrack, /proc/net/snmp, netstat) without requiring instrumentation of individual pods.
+`cosanet` is a Prometheus exporter for collecting advanced network statistics from Linux hosts and Kubernetes pods. Deployed as a DaemonSet, it collects metrics from the host and local container sandboxes (conntrack via sysctl, `/proc/net/snmp`, netstat) without requiring instrumentation of individual pods. Ships with signed OCI release images and Helm charts.
 
 ### gedour
 
 https://github.com/gedour/gedour
 
-`gedour` (Breton for lookout) is a self-hosted watch service in Go and PostgreSQL. It follows upstream releases, issues, discussions, pull and merge requests, scheduled workflows, and OCI image tags across GitHub, GitLab, and container registries using `LISTEN`/`NOTIFY` and `SKIP LOCKED` workers. Matching events route through cost-bounded `expr` filters, with automatic CVE extraction from release notes and semver checks, to email, Telegram, Nextcloud Talk, Web Push, webhooks, or script callbacks. Ships with OIDC role-based auth, scoped API keys, an MCP server, Prometheus metrics, and Kubernetes manifests.
+`gedour` (Breton for lookout) is a self-hosted watch service in Go and PostgreSQL. It follows upstream releases, issues, discussions, pull and merge requests, scheduled workflows, and OCI image tags across GitHub, GitLab, and container registries using `LISTEN`/`NOTIFY` and `SKIP LOCKED` workers. Matching events route through cost-bounded `expr` filters, with automatic CVE extraction from release notes and semver checks, to email, Telegram, Nextcloud Talk, Web Push, webhooks, or script callbacks. Ships with OIDC role-based auth, scoped API keys, credential expiry reminders and rotation workflows, an MCP server, Prometheus metrics, and Kubernetes manifests.
 
 ### externalsecrets-refresh
 
@@ -277,9 +277,9 @@ https://github.com/bifrons-sh/bifrons
 
 ### mcp-auth-proxy
 
-https://github.com/babs/mcp-auth-proxy
+https://github.com/babs/mcp-auth-proxy — docs at [babs.github.io/mcp-auth-proxy](https://babs.github.io/mcp-auth-proxy/)
 
-`mcp-auth-proxy` is an OAuth 2.1 authorization server that fronts any OIDC IdP, so MCP clients (Claude Desktop, Cursor, Claude Code, MCP Inspector) can talk to a private MCP server without writing any auth code. Strict OAuth 2.1 posture, Client ID Metadata Documents (CIMD), redirect URI allowlists, replay protection, configurable refresh-token lifetimes, per-tool metrics with cardinality cap, configurable rate limits on `/.well-known/*`, security-headers middleware, and STRIDE-modeled threat coverage.
+`mcp-auth-proxy` is an OAuth 2.1 authorization server that fronts any OIDC IdP, so MCP clients (Claude Desktop, Cursor, Claude Code, MCP Inspector) can talk to a private MCP server without writing any auth code. Strict OAuth 2.1 posture, Client ID Metadata Documents (CIMD), browser-bound callbacks, redirect URI allowlists and caps, replay and mount-traversal protection, configurable refresh-token lifetimes, per-tool metrics with cardinality cap, configurable rate limits on `/.well-known/*`, security-headers middleware, and STRIDE-modeled threat coverage.
 
 ### Teams Notifier
 
@@ -318,7 +318,7 @@ SAML2 Keycloak mapper for the phpIPAM admin attribute, with a multi-stage Docker
 
 https://github.com/miniteams/miniteams
 
-`miniteams` is a personal Microsoft Teams CLI and local web UI that authenticates as the signed-in user and streams incoming messages, reactions, and attachments over outbound Trouter with no inbound endpoint and no polling. Archives chats, media, and meeting transcripts locally to SQLite, sends and edits messages with markdown and `@mentions`, serves a local web chat interface, and includes a meeting follower for live personal transcription.
+`miniteams` is a personal Microsoft Teams CLI, MCP server, and local web UI that authenticates as the signed-in user and streams incoming messages, reactions, and attachments over outbound Trouter with no inbound endpoint and no polling. Archives chats, media, and meeting transcripts locally to SQLite, sends and edits messages with markdown, `@mentions`, and inline media/file attachments, manages group chats and people search, serves a local web chat interface, and includes a meeting follower for live personal transcription.
 
 ### minimail
 

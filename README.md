@@ -4,7 +4,7 @@ Personal project portfolio site built with Hugo and deployed via GitHub Actions.
 
 ## Stack
 
-- **Framework**: Hugo (v0.172.3 Extended)
+- **Framework**: Hugo (v0.173.1 Extended)
 - **Theme**: [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
 - **Deployment**: GitHub Actions → GitHub Pages
 - **URL**: https://babs.github.io/
@@ -12,7 +12,7 @@ Personal project portfolio site built with Hugo and deployed via GitHub Actions.
 ## Local Development
 
 ```bash
-# Install Hugo Extended v0.172.3+
+# Install Hugo Extended v0.173.1+
 # https://gohugo.io/installation/
 
 # Fetch theme module
