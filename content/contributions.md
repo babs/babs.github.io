@@ -9,10 +9,18 @@ Open source contributions to projects I don't maintain — bug fixes, features, 
 
 ## evergreen-it-dev/folio
 
-Security review and native signed multi-arch release builds.
+Security advisories, HA clustering, Kanban tables, OIDC/MCP auth, and release builds (v0.4.6 to v0.4.18).
 
-* [GHSA-q7mj-rv5j-pw2m: Authorization gaps (space deletion by editors, trash leak on slug reuse, review mode bypassed by tokens), fixed in v0.4.9](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-q7mj-rv5j-pw2m) — 2026
+* [11 published security advisories](https://github.com/evergreen-it-dev/folio/security/advisories) (6 high, 5 medium): authorization and page-restriction bypasses, SSO email account takeover, Confluence import path and ACL flaws, Git sync restriction takeover, `.agent/` write guard, and DoS fixes (first: [GHSA-q7mj-rv5j-pw2m](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-q7mj-rv5j-pw2m), latest: [GHSA-v6qr-8f7m-h3rm](https://github.com/evergreen-it-dev/folio/security/advisories/GHSA-v6qr-8f7m-h3rm)) — 2026
+* HA clustering and concurrency: [Stage 2 hot-standby active/passive failover](https://github.com/evergreen-it-dev/folio/pull/91), [atomic asset, whiteboard, and git writes](https://github.com/evergreen-it-dev/folio/pull/90), [per-space FIFO mutex](https://github.com/evergreen-it-dev/folio/pull/88), [PG advisory lock boot serialization](https://github.com/evergreen-it-dev/folio/pull/87), and [Stage 1 order persistence](https://github.com/evergreen-it-dev/folio/pull/79) — 2026
+* Data table Kanban views: [Kanban layout](https://github.com/evergreen-it-dev/folio/pull/85) and [intra-column manual card ordering](https://github.com/evergreen-it-dev/folio/pull/89) — 2026
+* Auth, MCP, and hardening: [external OIDC Bearer JWTs on /mcp](https://github.com/evergreen-it-dev/folio/pull/81), [MCP page, space, and comment tools](https://github.com/evergreen-it-dev/folio/pull/74), [space and page existence oracles](https://github.com/evergreen-it-dev/folio/pull/78), and parser/ReDoS fixes ([#116](https://github.com/evergreen-it-dev/folio/pull/116), [#117](https://github.com/evergreen-it-dev/folio/pull/117), [#118](https://github.com/evergreen-it-dev/folio/pull/118), [#119](https://github.com/evergreen-it-dev/folio/pull/119)) — 2026
+* Editor, Git, and UI fixes: [Mermaid zoom, pan, and fullscreen viewer](https://github.com/evergreen-it-dev/folio/pull/71), [connected-space Git token rotation](https://github.com/evergreen-it-dev/folio/pull/64), [deploy kit fixes](https://github.com/evergreen-it-dev/folio/pull/115), and DB, trash, form, and UI fixes ([#58](https://github.com/evergreen-it-dev/folio/pull/58), [#59](https://github.com/evergreen-it-dev/folio/pull/59), [#60](https://github.com/evergreen-it-dev/folio/pull/60), [#61](https://github.com/evergreen-it-dev/folio/pull/61), [#62](https://github.com/evergreen-it-dev/folio/pull/62), [#77](https://github.com/evergreen-it-dev/folio/pull/77)) — 2026
 * [Build release images on native runners and sign them (ported in v0.4.6)](https://github.com/evergreen-it-dev/folio/pull/25) — 2026
+
+## pingdotgg/t3code
+
+* [Recognize CLIProxyAPI retry-after cooldowns](https://github.com/pingdotgg/t3code/pull/53987) — 2026
 
 ## fluidd-core/fluidd
 
