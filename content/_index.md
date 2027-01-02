@@ -15,6 +15,15 @@ From [aNag](https://play.google.com/store/apps/dev?id=6417471173528158983) on An
 - **[Center.com](https://www.ingenio.com/)** — Systems & Network Administrator (2005–2008, Paris & San Francisco)
 - **RCom** — Web Developer & Systems/Network Administrator (2002–2005, Orléans)
 
+### Focus
+
+- **Infrastructure & Cloud:** Kubernetes, Helm, ArgoCD, AWS / Azure / GCP, bare metal, OCI containers, GitLab CI & GitHub Actions.
+- **Networking & Observability:** Linux networking, eBPF, DNS, Prometheus, OpenTelemetry, structured logging.
+- **Security & Identity:** OIDC, OAuth 2.1, STRIDE threat modeling, PCI DSS, security audits and hardening.
+- **Data & Messaging:** PostgreSQL, MySQL, MongoDB, SQLite, RabbitMQ.
+- **AI & Agentic Tooling:** MCP servers and auth, multi-agent review/build workflows, cross-agent skills, offline ML pipelines.
+- **Languages:** Go and Python daily; Rust, C, Bash, TypeScript, and Android (Java/Kotlin) as needed.
+
 ### Open Source
 
 Active contributor since 2010 — from [Bottle](https://github.com/bottlepy/bottle/pull/99) (Python microframework) to [SaltStack](https://github.com/saltstack/salt), [oauth2-proxy](https://github.com/oauth2-proxy/oauth2-proxy), [Kyverno](https://github.com/kyverno/kyverno), [Kaniko](https://github.com/GoogleContainerTools/kaniko), and more recently [Plik](https://github.com/root-gg/plik) (OIDC auth). French translation maintainer for [pgModeler](https://github.com/nullptrlabs/pgmodeler) back in 2013.

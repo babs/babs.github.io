@@ -17,6 +17,7 @@ A curated subset — the most technically interesting work, where the challenge 
 * **[bifrons](#bifrons)** — Database access portal: auth-remapping proxies (MySQL/PostgreSQL/MongoDB) + Go control plane with dual-gate approval and OIDC login.
 * **[claude-watcher](#claude-watcher)** — Multi-frontend monitor for Claude Code sessions (GTK, TUI, web UI): live working/waiting status, per-session topics, subagent tracking.
 * **[grip-live-diff](#grip-live-diff)** — Markdown preview with GitHub's look, word-level diff of every save, and in-page annotations an agent answers through a JSON5 sidecar.
+* **[skills](#skills)** — 22 agent skills packaged as both a Claude Code plugin and `skills.sh` modules: project scaffolding, spec-to-implementation loops, cross-provider and multi-angle reviews, threat-led security audits, and delivery workflows.
 * **[gedour](#gedour)** — Self-hosted upstream watch service (Go + PostgreSQL): tracks releases, issues, PRs, discussions, scheduled workflows, and OCI tags; routes matching events via cost-bounded `expr` filters to email, Telegram, Nextcloud Talk, Web Push, webhooks, or scripts.
 * **[grill-room](#grill-room)** — Self-hosted collaborative grill sessions (Go + PostgreSQL + LiveKit): invite-link rooms, per-speaker voice transcription, shared Markdown docs with word-level diffs and threaded annotations, and a local Claude host daemon over outbound WebSocket.
 * **[miniteams](#miniteams)** — Personal Microsoft Teams CLI, local archive, web chat UI, and live meeting transcriber over outbound Trouter streaming, paired with [minimail](#minimail) for offline Exchange Online mail and calendar.
@@ -60,7 +61,23 @@ https://github.com/babs/claude-code-sandbox
 
 https://github.com/babs/skills
 
-`skills` is my Claude Code skills collection, packaged to install two ways from the same repo: as a Claude Code plugin/marketplace (`claude plugin install babs@babs-skills`) and as [skills.sh](https://skills.sh) skills, usable from Cursor, Codex, and any agent reading the `SKILL.md` standard. 21 skills covering project scaffolding (`go-init`, `python-init`, `fullstack-init`, `dockerfile-init`), a spec to implementation workflow (`spec-feature`, `ship-feature`, `implement-loop`), layered and cross-provider reviews (`my-review`, `iterative-review`, `swarm-review`, `council-review`), delivery and session ops (`smart-commit`, `land-and-release`, `babysit`, `sitrep`, `catch-up`, `handoff`, `recall`, `shall-settle`), and utilities (`privatebin`, `md-to-html-clipboard`), plus an optional width-adaptive status line script.
+22 agent skills packaged two ways from one repo: as a Claude Code plugin/marketplace, and via [skills.sh](https://skills.sh) for Cursor, Codex, and any agent reading the `SKILL.md` standard (except the four `*-init` skills, which require the plugin's shared `rules/`). Also ships an optional width-adaptive Claude Code status line script.
+
+* **Project init:** `go-init`, `python-init`, `fullstack-init`, `dockerfile-init` (require the Claude Code plugin install for shared `rules/` standards).
+* **Spec to implement:** `spec-feature`, `ship-feature`, `implement-loop`.
+* **Review, audit & delivery:** `my-review`, `iterative-review`, `swarm-review`, `council-review` (cross-provider Claude/Codex/Gemini), `tavic-sweep` (static threat-led security and resilience audit), `smart-commit`, `land-and-release`, `babysit`.
+* **Session ops & helpers:** `sitrep`, `catch-up`, `handoff`, `recall`, `shall-settle`, `privatebin`, `md-to-html-clipboard`.
+
+```bash
+# Claude Code plugin (recommended, includes shared rules/)
+claude plugin marketplace add babs/skills
+claude plugin install babs@babs-skills
+```
+
+```bash
+# Standalone install via skills.sh (the four *-init skills require the plugin install)
+npx skills add babs/skills
+```
 
 ### grip-live-diff
 
